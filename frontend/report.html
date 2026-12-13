@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Report Analyzer | MedAssist AI</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <dialog class="Drawer" id="mobile-drawer" aria-label="Navigation drawer">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobile Navigation">
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 1rem;">
+            <div class="brand" style="border: 0; padding: 0; margin: 0;">
+              <div class="brand-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+              </div>
+              <div>
+                <div class="brand-title">MedAssist AI</div>
+                <div class="brand-subtitle">Health Assistant</div>
+              </div>
+            </div>
+            <button type="button" id="drawer-close" class="btn btn-secondary" aria-label="Close menu" autofocus style="min-height: 40px; padding: 0.4rem 0.65rem;">✕</button>
+          </div>
+          <ul class="nav-list">
+            <li><a class="nav-link" data-nav="dashboard" href="/dashboard.html">Dashboard</a></li>
+            <li><a class="nav-link" data-nav="chatbot" href="/chatbot.html">AI Chatbot</a></li>
+            <li><a class="nav-link" data-nav="report" href="/report.html">Medical Report Analyzer</a></li>
+            <li><a class="nav-link" data-nav="symptoms" href="/symptoms.html">Symptom Assistant</a></li>
+            <li><a class="nav-link" data-nav="history" href="/history.html">User History</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-footer">
+          <div class="user-pill">
+            <div class="user-avatar" data-user-avatar>M</div>
+            <div class="user-meta">
+              <div class="user-name" data-user-name>Loading...</div>
+              <div class="user-email" data-user-email></div>
+            </div>
+          </div>
+          <button type="button" class="nav-logout" data-logout-btn>Logout</button>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary Sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">MedAssist AI</div>
+            <div class="brand-subtitle">Health Information MVP</div>
+          </div>
+        </div>
+        <nav aria-label="Dashboard Navigation">
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" data-nav="dashboard" href="/dashboard.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="chatbot" href="/chatbot.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>AI Chatbot</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="report" href="/report.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                <span>Medical Report Analyzer</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="symptoms" href="/symptoms.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <span>Symptom Assistant</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="history" href="/history.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>User History</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" data-user-avatar>M</div>
+          <div class="user-meta">
+            <div class="user-name" data-user-name>Loading...</div>
+            <div class="user-email" data-user-email></div>
+          </div>
+        </div>
+        <button type="button" class="nav-logout" data-logout-btn>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="drawer-open" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-heading">Medical Report Analyzer</h1>
+        </div>
+        <div class="status-badges">
+          <span id="db-status-badge" class="badge badge-blue">Checking DB...</span>
+          <span id="ai-status-badge" class="badge badge-teal">Checking AI...</span>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="disclaimer-banner" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div>
+            <strong>Medical Disclaimer:</strong> Report explanations simplify terminology and lab values for educational understanding. Always review official lab results with your ordering physician.
+          </div>
+        </div>
+
+        <div class="grid-sidebar-content">
+          <section class="card" aria-labelledby="upload-heading">
+            <h2 id="upload-heading" class="card-title" style="margin-block-end: 0.75rem;">Upload PDF Report</h2>
+
+            <div id="report-error" class="alert alert-error" role="alert" hidden></div>
+
+            <form id="report-upload-form">
+              <div class="form-group">
+                <label for="pdf-file-input" class="dropzone" id="pdf-dropzone">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--brand-blue)" stroke-width="1.8" aria-hidden="true" style="margin-block-end: 0.5rem;">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <strong>Choose a PDF medical report</strong>
+                  <span class="hint" id="selected-file-label">Text-based PDF up to 10 MB</span>
+                </label>
+                <input type="file" id="pdf-file-input" name="file" accept="application/pdf,.pdf" class="visually-hidden" required>
+              </div>
+              <button type="submit" id="analyze-report-btn" class="btn btn-primary" style="width: 100%;">
+                Extract &amp; Explain Report
+              </button>
+            </form>
+
+            <div style="margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--border-subtle);">
+              <h3 class="card-title" style="font-size: 0.95rem; margin-block-end: 0.75rem;">Saved Reports</h3>
+              <div id="saved-reports-list" style="display: grid; gap: 0.5rem;">
+                <p class="empty-state" style="padding: 0.75rem 0;">Loading reports...</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" id="report-result-card" aria-live="polite">
+            <div id="report-empty" class="empty-state">
+              <h2 style="color: var(--text-primary); margin-block-end: 0.4rem;">Plain-Language Report Summary</h2>
+              <p>Upload a PDF lab panel, blood test, or clinical summary on the left, or select a previously analyzed report.</p>
+            </div>
+            <div id="report-result-content" hidden></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/report.js"></script>
+</body>
+</html>

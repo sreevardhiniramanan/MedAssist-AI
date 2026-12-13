@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | MedAssist AI</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="auth-hero">
+      <div class="brand" style="border-block-end: 0; padding: 0; margin-block-end: 1.25rem;">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" style="font-size: 1.35rem;">MedAssist AI</div>
+          <div class="brand-subtitle">Intelligent Healthcare Information Assistant</div>
+        </div>
+      </div>
+
+      <h1>Understand Your Health Information Clearly &amp; Safely</h1>
+      <p style="color: var(--text-secondary); font-size: 1.05rem;">
+        Ask general health questions, simplify complex PDF lab reports, explore symptom guidance with urgent warning indicators, and review your complete activity history.
+      </p>
+
+      <ul class="feature-list">
+        <li>
+          <span class="badge badge-blue">Chatbot</span>
+          <span>24/7 AI healthcare Q&amp;A saved securely to PostgreSQL</span>
+        </li>
+        <li>
+          <span class="badge badge-teal">Reports</span>
+          <span>PDF medical report extraction via PyMuPDF with plain-English explanations</span>
+        </li>
+        <li>
+          <span class="badge badge-warn">Symptoms</span>
+          <span>Multi-symptom educational overview with emergency red-flag alerts</span>
+        </li>
+      </ul>
+
+      <div class="disclaimer-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4M12 8h.01"/>
+        </svg>
+        <div>
+          <strong>Educational Use Only:</strong> MedAssist AI does not diagnose diseases or prescribe treatments. Always consult a licensed healthcare professional for medical advice.
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="auth-heading">
+      <h2 id="auth-heading" class="card-title" style="margin-block-end: 1rem;">Access Your Health Portal</h2>
+
+      <div class="tab-bar" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="tab-btn" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login">Sign In</button>
+        <button type="button" class="tab-btn" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register">Create Account</button>
+      </div>
+
+      <div id="auth-error" class="alert alert-error" role="alert" hidden></div>
+
+      <form id="panel-login" method="POST" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email address <span aria-hidden="true">*</span></label>
+          <input type="email" id="login-email" name="email" autocomplete="username" inputmode="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password <span aria-hidden="true">*</span></label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-submit" style="width: 100%;">Sign In to Dashboard</button>
+      </form>
+
+      <form id="panel-register" method="POST" hidden novalidate>
+        <div class="form-group">
+          <label for="reg-name">Full name <span aria-hidden="true">*</span></label>
+          <input type="text" id="reg-name" name="full_name" autocomplete="name" required minlength="2" placeholder="Alex Rivera">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email address <span aria-hidden="true">*</span></label>
+          <input type="email" id="reg-email" name="email" autocomplete="email" inputmode="email" required placeholder="alex@example.com">
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password <span aria-hidden="true">*</span></label>
+          <input type="password" id="reg-password" name="password" autocomplete="new-password" required minlength="6" aria-describedby="reg-pass-hint" placeholder="At least 6 characters">
+          <span id="reg-pass-hint" class="hint">Minimum 6 characters.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" id="reg-submit" style="width: 100%;">Create Account</button>
+      </form>
+
+      <div style="margin-block-start: 1.25rem; padding-block-start: 1.125rem; border-block-start: 1px solid var(--border-subtle); text-align: center;">
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin-block-end: 0.75rem;">
+          Want to explore the MVP right away?
+        </p>
+        <button type="button" class="btn btn-secondary" id="demo-login-btn" style="width: 100%;">
+          Continue with Demo Account
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

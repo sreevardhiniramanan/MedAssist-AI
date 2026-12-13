@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User History | MedAssist AI</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <dialog class="Drawer" id="mobile-drawer" aria-label="Navigation drawer">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobile Navigation">
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 1rem;">
+            <div class="brand" style="border: 0; padding: 0; margin: 0;">
+              <div class="brand-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+              </div>
+              <div>
+                <div class="brand-title">MedAssist AI</div>
+                <div class="brand-subtitle">Health Assistant</div>
+              </div>
+            </div>
+            <button type="button" id="drawer-close" class="btn btn-secondary" aria-label="Close menu" autofocus style="min-height: 40px; padding: 0.4rem 0.65rem;">✕</button>
+          </div>
+          <ul class="nav-list">
+            <li><a class="nav-link" data-nav="dashboard" href="/dashboard.html">Dashboard</a></li>
+            <li><a class="nav-link" data-nav="chatbot" href="/chatbot.html">AI Chatbot</a></li>
+            <li><a class="nav-link" data-nav="report" href="/report.html">Medical Report Analyzer</a></li>
+            <li><a class="nav-link" data-nav="symptoms" href="/symptoms.html">Symptom Assistant</a></li>
+            <li><a class="nav-link" data-nav="history" href="/history.html">User History</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-footer">
+          <div class="user-pill">
+            <div class="user-avatar" data-user-avatar>M</div>
+            <div class="user-meta">
+              <div class="user-name" data-user-name>Loading...</div>
+              <div class="user-email" data-user-email></div>
+            </div>
+          </div>
+          <button type="button" class="nav-logout" data-logout-btn>Logout</button>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary Sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">MedAssist AI</div>
+            <div class="brand-subtitle">Health Information MVP</div>
+          </div>
+        </div>
+        <nav aria-label="Dashboard Navigation">
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" data-nav="dashboard" href="/dashboard.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="chatbot" href="/chatbot.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>AI Chatbot</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="report" href="/report.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                <span>Medical Report Analyzer</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="symptoms" href="/symptoms.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <span>Symptom Assistant</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" data-nav="history" href="/history.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>User History</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar" data-user-avatar>M</div>
+          <div class="user-meta">
+            <div class="user-name" data-user-name>Loading...</div>
+            <div class="user-email" data-user-email></div>
+          </div>
+        </div>
+        <button type="button" class="nav-logout" data-logout-btn>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="drawer-open" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-heading">User History &amp; Saved Records</h1>
+        </div>
+        <div class="status-badges">
+          <span id="db-status-badge" class="badge badge-blue">Checking DB...</span>
+          <span id="ai-status-badge" class="badge badge-teal">Checking AI...</span>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="card" aria-label="Filter History">
+          <search>
+            <form id="history-filter-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.875rem; align-items: end;">
+              <div>
+                <label for="filter-category">Category</label>
+                <select id="filter-category" name="category">
+                  <option value="all">All Categories</option>
+                  <option value="chatbot">AI Chatbot</option>
+                  <option value="report">Medical Reports</option>
+                  <option value="symptom">Symptom Checks</option>
+                </select>
+              </div>
+              <div>
+                <label for="filter-search">Keyword</label>
+                <input type="search" id="filter-search" name="search" placeholder="Search titles or notes..." autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+              <div>
+                <label for="filter-date-from">From Date</label>
+                <input type="date" id="filter-date-from" name="date_from">
+              </div>
+              <div>
+                <label for="filter-date-to">To Date</label>
+                <input type="date" id="filter-date-to" name="date_to">
+              </div>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">Filter</button>
+                <button type="button" id="filter-reset-btn" class="btn btn-secondary">Reset</button>
+              </div>
+            </form>
+          </search>
+        </section>
+
+        <section class="card" aria-labelledby="history-list-heading">
+          <div class="card-header">
+            <h2 id="history-list-heading" class="card-title">Activity Timeline</h2>
+            <span id="history-count-badge" class="badge badge-blue">0 records</span>
+          </div>
+          <div id="history-error" class="alert alert-error" role="alert" hidden></div>
+          <div id="history-list" style="display: grid; gap: 0.75rem;">
+            <p class="empty-state">Loading history...</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="history-detail-dialog" class="detail-dialog" closedby="any" aria-labelledby="detail-dialog-title">
+    <div class="dialog-header">
+      <h1 id="detail-dialog-title">Record Details</h1>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn btn-secondary" autofocus style="min-height: 38px;">Close</button>
+      </form>
+    </div>
+    <div id="detail-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <script type="module" src="/js/history.js"></script>
+</body>
+</html>
